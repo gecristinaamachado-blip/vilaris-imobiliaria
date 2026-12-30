@@ -875,7 +875,7 @@ html:has(.janela--inteira[open]) { scrollbar-color: var(--fundo) var(--fundo); }
 
 /* ── Gaivota real que pousa na areia, ao lado da logo. A praia é espelhada: areia à esquerda, mar à direita ── */
 .onda video { transform: scaleX(-1); }
-.gaivota { --tamanho: 1.25; --depois: 92; position: absolute; left: 300px; top: 111px; width: 0; height: 0; pointer-events: none; }
+.gaivota { --tamanho: 1.25; --depois: 118; position: absolute; left: 325px; top: 111px; width: 0; height: 0; pointer-events: none; }
 .gaivota canvas { position: absolute; left: -190px; top: -200px; width: 380px; height: 420px; max-width: none; }
 html:not(.js) .gaivota { display: none; }
 @media (max-width: 760px) { .onda video { object-position: 90% 50%; } .gaivota { --tamanho: 1; --depois: 72; left: 212px; top: 96px; } }
