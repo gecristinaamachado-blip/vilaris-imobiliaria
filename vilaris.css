@@ -872,3 +872,9 @@ html:has(.janela--inteira[open]) { scrollbar-color: var(--fundo) var(--fundo); }
 @media (max-width: 760px) and (min-height: 621px) { .cartao3d .cartao3d-abre { display: block; } }
 @media (max-width: 760px) and (max-height: 620px) { .cartao3d .cartao3d-abre { display: none; } }
 @media (max-width: 389px) { .cartao3d .botao { padding-inline: 4px; font-size: 12.5px; letter-spacing: -0.01em; } .cartao3d .acoes { gap: 6px; } }
+
+/* ── Gaivota que pousa na areia do cabeçalho: a caixa marca o ponto do pouso ── */
+.gaivota { --tamanho: 1.08; position: absolute; left: 73%; top: 108px; width: 0; height: 0; pointer-events: none; }
+.gaivota canvas { position: absolute; left: -150px; top: -150px; width: 300px; height: 270px; max-width: none; }
+html:not(.js) .gaivota { display: none; }
+@media (max-width: 760px) { .gaivota { --tamanho: 0.92; left: 68%; top: 94px; } }
