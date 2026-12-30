@@ -1,6 +1,6 @@
 /* Galeria (imoveis.html): linhas em carrossel, com até 10 imóveis cada e 5 à vista, mais os filtros. Clicar abre as fotos e os detalhes. */
 (() => {
-  const LISTA = window.IMOVEIS || [], { reais, plural, criar, metros, lerFiltro, passa, abrir } = window.CATALOGO;
+  const LISTA = window.IMOVEIS || [], { reais, plural, criar, metros, lerFiltro, passa, abrir, arrastavel } = window.CATALOGO;
   const grade = document.getElementById("galeria"), form = document.getElementById("filtro-galeria");
   const contagem = document.getElementById("contagem"), limpar = document.getElementById("limpar");
 
@@ -24,7 +24,7 @@
   }
 
   /* Uma linha: trilho que desliza com as setas, com o dedo ou com o touchpad */
-  const POR_LINHA = 10;
+  const POR_LINHA = matchMedia("(max-width: 760px)").matches ? 6 : 10; // no celular, mais linhas e mais curtas
   const seta = (d, rotulo, passo) => {
     const b = criar("button", "fila-seta");
     b.type = "button"; b.setAttribute("aria-label", rotulo); b.dataset.passo = passo;
@@ -65,6 +65,7 @@
     };
     [antes, depois].forEach((b) => b.addEventListener("click", () => deslizar(+b.dataset.passo)));
     trilho.addEventListener("pointerdown", () => { cancelAnimationFrame(raf); trilho.style.scrollSnapType = ""; });
+    arrastavel(trilho, { comecar: () => cancelAnimationFrame(raf) });
     trilho.addEventListener("scroll", situar, { passive: true });
     new ResizeObserver(situar).observe(trilho);
     return caixa;
@@ -91,6 +92,8 @@
     const campo = form.elements[k];
     if (campo && [...campo.options].some((o) => o.value === v)) campo.value = v;
   }
+  const abrirFiltros = document.getElementById("abrir-filtros"); // só aparece no celular
+  abrirFiltros.addEventListener("click", () => abrirFiltros.setAttribute("aria-pressed", String(form.classList.toggle("aberto"))));
   form.addEventListener("change", mostrar);
   form.addEventListener("submit", (e) => { e.preventDefault(); mostrar(); });
   limpar.addEventListener("click", () => {

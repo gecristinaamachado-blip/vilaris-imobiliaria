@@ -821,3 +821,37 @@ html:has(.janela--inteira[open]) { scrollbar-color: var(--fundo) var(--fundo); }
   .ficha > .ficha-fechar { position: sticky; float: right; margin: 0 14px -62px 0; }
   .janela { width: 100%; height: 100dvh; border-radius: 0; }
 }
+
+/* ── Celular: deslizar com o dedo, galeria com mais linhas à vista e o desenho sempre junto das opções ── */
+.arrastando { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+:is(.fila-trilho, .trilho, .orla-trilho) :is(img, a) { -webkit-user-drag: none; -webkit-touch-callout: none; }
+.abrir-filtros { display: none; }
+@media (max-width: 760px) {
+  .galeria .vitrine-cabeca { margin-bottom: 0; }
+  .abrir-filtros { display: inline-flex; min-height: 44px; margin-top: 8px; }
+  .js #filtro-galeria:not(.aberto) { display: none; }
+  .js #filtro-galeria { margin-top: 14px; }
+  .filas { margin-top: 16px; gap: 18px; }
+  .fila .quadro { min-height: 300px; }
+  .fila .quadro-dados { display: none; } /* quartos, banheiros e vagas estão na ficha */
+  .fila .quadro-local { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fila .quadro-info > * { min-width: 0; }
+  /* setas embaixo, ao lado da barra: não cobrem as fotos */
+  .fila:not(.cabe) { padding-bottom: 6px; }
+  .fila .fila-barra { margin: 28px 60px 20px; }
+  .fila:not(.cabe) .fila-seta { display: grid; width: 44px; height: 44px; top: auto; bottom: 6px; }
+  .fila-seta:disabled { opacity: 0.3; }
+  .fila-seta[data-passo="-1"] { left: 0; }
+  .fila-seta[data-passo="1"] { right: 0; }
+}
+@media (max-width: 900px) {
+  #montar .montar-grade { gap: 16px; scroll-margin-top: 0; }
+  #montar .prancha { position: sticky; top: 74px; z-index: 5; align-self: start; padding: 8px 12px; border-radius: 22px; box-shadow: 0 10px 24px rgb(20 12 14 / 0.22); }
+  #montar .prancha svg { height: clamp(130px, 24svh, 230px); }
+  #montar .prancha figcaption { min-height: 0; padding: 6px 2px 2px; font-size: 14px; line-height: 1.35; }
+  #montar .prancha figcaption span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.7em; }
+  #montar .prancha small { display: none; }
+  #montar .concluido .prancha { position: static; }
+  #montar .concluido .prancha figcaption span { -webkit-line-clamp: none; }
+  #montar .concluido .prancha svg { height: 40svh; }
+}

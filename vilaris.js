@@ -2,7 +2,7 @@
 (() => {
   const S = window.SITE, LISTA = window.IMOVEIS || [];
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const { reais, plural, juntar, zap, criar, metros, lerFiltro, passa, abrir } = window.CATALOGO;
+  const { reais, plural, juntar, zap, criar, metros, lerFiltro, passa, abrir, arrastavel } = window.CATALOGO;
 
   /* ── Vitrine e filtro ── */
   const grade = $("#grade"), contagem = $("#contagem"), verTodos = $("#ver-todos");
@@ -236,7 +236,7 @@
       if (b.hidden) $$("input", b).forEach((c) => { c.checked = false; });
     });
   };
-  const irPara = (i, foco) => {
+  const irPara = (i, foco, junto = foco) => {
     if (i > 0 && !um("p-local")) { aviso.textContent = "Escolha primeiro: em condomínio ou fora de condomínio"; i = 0; }
     else if (i > 0 && !um("p-tipo")) { aviso.textContent = "Escolha o tipo de imóvel, a planta parte dele"; i = 0; }
     else aviso.textContent = "";
@@ -247,9 +247,11 @@
     $("#recomecar").hidden = !um("p-local");
     $("#avancar").hidden = i === etapas.length - 1;
     $("#concluir").hidden = i !== etapas.length - 1;
+    // No celular, cada passo começa com o desenho e as opções juntos na tela.
+    if (junto && matchMedia("(max-width: 900px)").matches) pedido.scrollIntoView();
     if (foco) { const c = $$("input", etapas[i]).find((x) => x.offsetParent); if (c) c.focus({ preventScroll: true }); }
   };
-  abas.forEach((a, k) => a.addEventListener("click", () => irPara(k)));
+  abas.forEach((a, k) => a.addEventListener("click", () => irPara(k, false, true)));
   $("#avancar").addEventListener("click", () => irPara(etapa + 1, true));
   $("#voltar").addEventListener("click", () => irPara(etapa - 1, true));
   escolhas.addEventListener("change", (e) => {
@@ -299,7 +301,7 @@
     // Parou numa cópia? Troca pela foto verdadeira, igual, sem ninguém perceber.
     const acertar = () => {
       const k = noMeio(), certo = SOBRA + ((k - SOBRA + total) % total);
-      if (certo === k || raf) return;
+      if (certo === k || raf || orla.classList.contains("arrastando")) return;
       orla.classList.add("sem-transicao");
       orla.style.scrollSnapType = "none";
       orla.scrollLeft += centro(fotosP[certo]) - centro(fotosP[k]);
@@ -339,6 +341,7 @@
     fotosP.forEach((li, k) => $("img", li).addEventListener("click", () => { if (!li.classList.contains("no-meio")) irP(k); }));
     orla.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && e.target === orla) { e.preventDefault(); irP(alvoP + d); } });
     orla.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { cancelAnimationFrame(raf); raf = 0; orla.style.scrollSnapType = ""; } });
+    arrastavel(orla, { centro: true, ir: irP, comecar: () => { cancelAnimationFrame(raf); raf = 0; } });
     orla.addEventListener("scroll", () => { espera = espera || requestAnimationFrame(situar); }, { passive: true });
     orla.addEventListener("scrollend", acertar);
     const alinhar = () => { if (!raf) { orla.scrollLeft = centro(fotosP[alvoP]); situar(); } };
@@ -409,6 +412,11 @@
   [antes, depois].forEach((b) => b.addEventListener("click", () => (preso.matches
     ? window.scrollBy({ top: passo() * +b.dataset.passo, behavior: suave() })
     : trilho.scrollBy({ left: passo() * +b.dataset.passo, behavior: suave() }))));
+  const topoChaves = () => scrollY + chaves.getBoundingClientRect().top;
+  arrastavel(trilho, {
+    ler: () => (preso.matches ? Math.min(sobra(), Math.max(0, scrollY - topoChaves())) : trilho.scrollLeft),
+    por: (x) => { if (preso.matches) scrollTo({ top: topoChaves() + x, behavior: "instant" }); else trilho.scrollLeft = x; },
+  });
   trilho.addEventListener("scroll", limites, { passive: true });
   addEventListener("resize", medir);
 
