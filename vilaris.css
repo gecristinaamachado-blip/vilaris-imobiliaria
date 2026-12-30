@@ -855,3 +855,20 @@ html:has(.janela--inteira[open]) { scrollbar-color: var(--fundo) var(--fundo); }
   #montar .concluido .prancha figcaption span { -webkit-line-clamp: none; }
   #montar .concluido .prancha svg { height: 40svh; }
 }
+
+/* ── Imóvel na planta no celular: céu, vídeo inteiro e cartão juntos na tela, tudo abaixo do menu ── */
+@media (max-width: 760px) {
+  /* --alto: onde o vídeo começa. O cenário tem 150vw: vídeo com 50.625vw de altura e 32.8125vw de céu acima dele. */
+  .obra { --alto: max(74px, min(70px + 32.8125vw, 100svh - 50.625vw - var(--cartao, 320px) - 26px)); }
+  .obra-cenario { width: 150vw; top: calc(var(--alto) - 32.8125vw); }
+  .obra-cena { top: calc(var(--alto) + 50.625vw + 4px); }
+  .cartao3d { padding: 16px 18px; border-radius: 24px; }
+  .obra .cartao3d h2 { margin-bottom: 8px; font-size: clamp(21px, 6vw, 25px); }
+  .cartao3d p { font-size: 14.5px; line-height: 1.36; }
+  .fases { margin: 12px 0; gap: 8px; }
+  .fases p { min-height: 2.8em !important; }
+  .cartao3d .botao { min-height: 46px; }
+}
+@media (max-width: 760px) and (min-height: 621px) { .cartao3d .cartao3d-abre { display: block; } }
+@media (max-width: 760px) and (max-height: 620px) { .cartao3d .cartao3d-abre { display: none; } }
+@media (max-width: 389px) { .cartao3d .botao { padding-inline: 4px; font-size: 12.5px; letter-spacing: -0.01em; } .cartao3d .acoes { gap: 6px; } }

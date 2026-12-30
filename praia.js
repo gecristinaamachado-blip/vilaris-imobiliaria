@@ -65,6 +65,8 @@
     // O filme só aparece depois do cenário: um nunca surge sem o outro.
     const cenario = obra.querySelector(".obra-cenario"), fundo = cenario.querySelector("img"), mostrar = () => cenario.classList.add("pronto");
     fundo.decode().then(mostrar, mostrar);
+    // No celular, o céu ocupa o espaço que o cartão deixa: o vídeo e as informações cabem juntos na tela.
+    new ResizeObserver(() => obra.style.setProperty("--cartao", `${cartao.offsetHeight}px`)).observe(cartao);
     let mx = 0, my = 0, x = 0, y = 0, fase = -1;
     obra.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } }, { passive: true });
     filme("na-planta", "assets/obra", celular ? 59 : 117, (agora, dt, parte, topo) => {
