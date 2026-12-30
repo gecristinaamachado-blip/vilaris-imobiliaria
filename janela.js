@@ -62,27 +62,32 @@
     // Este X vale até a página carregar; depois ela mostra o dela, no mesmo lugar.
     fechar.addEventListener("click", () => tela.close());
     tela.addEventListener("click", (e) => { if (e.target === tela) tela.close(); });
-    let t = null, fechouDentro = -1e9;
+    let t = null, pronta = false;
+    const agora = (e) => performance.timeOrigin + e.timeStamp;
     const ouvir = (e) => {
       if (e.source !== quadro.contentWindow || !e.data) return;
-      if (e.data.vilaris === "pronta") { fechar.hidden = true; quadro.focus(); }
+      if (e.data.vilaris === "pronta") { pronta = true; fechar.hidden = true; quadro.focus(); }
       if (e.data.vilaris === "fechar") tela.close();
       if (e.data.vilaris === "abriu") { t.dentro++; avancar(); }
-      if (e.data.vilaris === "fechou") { t.dentro -= e.data.passos; fechouDentro = performance.now(); recuar(e.data.passos); }
+      if (e.data.vilaris === "fechou") { t.dentro -= e.data.passos; recuar(e.data.passos); }
       if (e.data.vilaris === "ir") irPara(String(e.data.secao || ""));
     };
+    // Esc: depois de carregada, é a página de dentro que decide o que fechar (o imóvel aberto ou a janela).
+    tela.setAttribute("closedby", "none");
+    tela.addEventListener("cancel", (e) => { if (e.target === tela) e.preventDefault(); });
+    const tecla = (e) => {
+      if (e.key !== "Escape" || !pilha.length || pilha[pilha.length - 1].tela !== tela) return;
+      e.preventDefault();
+      if (pronta) quadro.contentWindow.postMessage({ vilaris: "esc", quando: agora(e) }, "*"); else tela.close();
+    };
+    addEventListener("keydown", tecla, true);
     addEventListener("message", ouvir);
-    tela.addEventListener("close", () => { removeEventListener("message", ouvir); tela.remove(); }, { once: true });
+    tela.addEventListener("close", () => { removeEventListener("message", ouvir); removeEventListener("keydown", tecla, true); tela.remove(); }, { once: true });
     tela.append(quadro, fechar);
     document.body.append(tela);
     tela.showModal();
     t = registrar(tela);
     t.quadro = quadro;
-    // Esc que chegou aqui com um imóvel aberto lá dentro: fecha o imóvel, não a galeria.
-    tela.addEventListener("cancel", (e) => {
-      if (t.dentro) { e.preventDefault(); t.dentro--; quadro.contentWindow.postMessage({ vilaris: "voltar" }, "*"); recuar(1); }
-      else if (performance.now() - fechouDentro < 400) e.preventDefault();
-    });
   }
 
   /* Link para uma sessão da página inicial, clicado dentro da janela: fecha tudo e vai até ela */
@@ -119,12 +124,15 @@
       b.append(Object.assign(document.createElement("span"), { textContent: "Voltar à página inicial" }));
       galeria.prepend(b);
     } else document.body.prepend(b);
-    // Esc fecha primeiro o que estiver aberto aqui dentro (lista do filtro ou ficha).
-    let fechou = -1e9;
-    addEventListener("close", () => { fechou = performance.now(); }, true);
-    addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && performance.now() - fechou > 400 && !document.querySelector("dialog[open], [aria-expanded=true]")) avisar("fechar");
-    }, true);
+    // Esc fecha primeiro o que estiver aberto aqui dentro (lista do filtro ou ficha); só depois, a janela.
+    let fechou = 0;
+    addEventListener("close", () => { fechou = performance.timeOrigin + performance.now(); }, true);
+    const nadaAberto = (quando) => quando > fechou + 400 && !document.querySelector("dialog[open], [aria-expanded=true]");
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && nadaAberto(performance.timeOrigin + e.timeStamp)) avisar("fechar"); }, true);
+    addEventListener("message", (e) => { // o Esc chegou à página de trás
+      if (e.source !== parent || !e.data || e.data.vilaris !== "esc") return;
+      if (pilha.length) pilha[pilha.length - 1].tela.close(); else if (nadaAberto(e.data.quando)) avisar("fechar");
+    });
     avisar("pronta");
   }
 
