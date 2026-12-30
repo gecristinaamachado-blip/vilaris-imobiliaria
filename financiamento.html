@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js"); if (window.name === "vilaris-janela" && parent !== window) document.documentElement.classList.add("na-janela")</script>
+  <title>Simular financiamento de imóvel · Vilaris Imobiliária</title>
+  <meta name="description" content="Simule a parcela do seu imóvel no litoral catarinense e converse com um corretor da Vilaris.">
+  <meta property="og:title" content="Vilaris Imobiliária">
+  <meta property="og:description" content="Casas e apartamentos à venda no litoral de Santa Catarina.">
+  <meta property="og:image" content="assets/frames/poster.jpg">
+  <meta name="theme-color" content="#faf7f2">
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css?v=edfc2ccf">
+  <link rel="stylesheet" href="vilaris.css?v=81027ebf">
+</head>
+<body>
+<a class="pular" href="#simulador">Ir para o simulador</a>
+
+<header class="topo">
+  <a href="index.html" class="marca"><img src="assets/logo/horizontal.webp" width="640" height="206" alt="Vilaris Imobiliária, início" class="marca-logo"></a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="index.html#imoveis">Imóveis</a>
+    <a href="financiamento.html">Financiamento</a>
+    <a href="index.html#equipe">Equipe</a>
+    <a href="index.html#perguntas">Perguntas</a>
+    <a href="index.html#vender">Vender meu imóvel</a>
+  </nav>
+  <a href="#rodape" class="botao botao--topo" data-whats><span>Falar com um corretor</span></a>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+  <section class="secao simulador">
+    <div class="contem">
+      <form class="sim-grade" id="simulador">
+        <div>
+          <h1>Simule seu financiamento e conquiste seu sonho</h1>
+          <p class="sim-intro">Ajuste os valores com calma. A parcela responde na hora.</p>
+          <div class="regua"><label for="s-valor">Valor do imóvel</label><output id="o-valor" for="s-valor"></output>
+            <input type="range" id="s-valor" name="s-valor" min="300000" max="8000000" step="10000" value="900000"></div>
+          <div class="regua"><label for="s-entrada">Entrada</label><output id="o-entrada" for="s-entrada"></output>
+            <input type="range" id="s-entrada" name="s-entrada" min="20" max="80" step="5" value="30"></div>
+          <div class="regua"><label for="s-prazo">Prazo</label><output id="o-prazo" for="s-prazo"></output>
+            <input type="range" id="s-prazo" name="s-prazo" min="5" max="35" step="1" value="30"></div>
+          <div class="sim-linha">
+            <div class="sim-taxa"><label for="s-taxa">Juros ao ano (%)</label><input id="s-taxa" name="s-taxa" inputmode="decimal" value="11"></div>
+            <fieldset class="grupo"><legend>Parcelas</legend><div class="opcoes">
+              <label class="opcao"><input type="radio" name="s-tabela" value="sac" checked><span>Diminuem (SAC)</span></label>
+              <label class="opcao"><input type="radio" name="s-tabela" value="price"><span>Fixas (Price)</span></label></div></fieldset>
+          </div>
+        </div>
+        <div class="sim-resultado" aria-live="polite">
+          <p>Primeira parcela</p>
+          <p class="sim-numero" id="r-parcela"></p>
+          <p id="r-ultima"></p>
+          <dl class="fatos"><dt>Valor financiado</dt><dd id="r-saldo"></dd><dt>Renda sugerida</dt><dd id="r-renda"></dd></dl>
+          <a class="botao" id="simular-zap" href="#rodape" target="_blank" rel="noopener"><span>Conferir com um corretor</span></a>
+          <p class="nota">Conta aproximada, com juros de exemplo e sem seguros, taxas e correção. O valor final é o do banco.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="secao secao--tom">
+    <div class="contem espera">
+      <figure><img src="assets/img/recepcao.webp" width="764" height="508" alt="Recepção da Vilaris em Itajaí" loading="lazy"></figure>
+      <div>
+        <h2>Leve essa conta para uma boa conversa</h2>
+        <p>Comparamos as condições dos bancos com você, organizamos os documentos e acompanhamos até a assinatura.</p>
+        <a class="botao" data-zap="Olá, quero ajuda para financiar um imóvel." href="#rodape"><span>Falar sobre financiamento</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape tom-petroleo" id="rodape">
+  <div class="contem">
+    <div class="rodape-linha">
+      <img class="rodape-logo" src="assets/logo/completa-clara.webp" width="560" height="490" alt="Vilaris Imobiliária" loading="lazy">
+      <address>Rua Armando de Amorim, 197<br>Itajaí, SC
+        <span data-amostra>Seg a sex, 9h às 18h<br>Sáb, 9h às 13h</span></address>
+      <div class="rodape-contato" data-amostra>
+        <a data-whats href="#rodape">(47) 90000-0000</a>
+        <a href="mailto:contato@vilaris.example">contato@vilaris.example</a>
+      <div class="redes">
+        <a data-whats href="#rodape" aria-label="WhatsApp da Vilaris"><svg class="ic-zap" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#fff" transform="translate(4.300 4.300) scale(.642)" d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3.080.82.830-3-.2-.31A8.200 8.200 0 1 1 12 20.200zm4.500-6.140c-.25-.12-1.460-.72-1.680-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.970-.14.16-.29.18-.54.060a6.700 6.700 0 0 1-3.340-2.920c-.25-.43.25-.4.720-1.340.08-.16.04-.3-.02-.42-.06-.12-.55-1.330-.76-1.820-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.3-.22.25-.85.84-.85 2.040s.87 2.370 1 2.530c.12.17 1.720 2.630 4.170 3.690 1.550.67 2.160.73 2.930.61.470-.07 1.460-.6 1.660-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28z"/></svg></a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram da Vilaris"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="insta" cx=".3" cy="1.070" r="1.150"><stop offset="0" stop-color="#FFDD55"/><stop offset=".12" stop-color="#FFDD55"/><stop offset=".48" stop-color="#FF543E"/><stop offset=".78" stop-color="#C837AB"/><stop offset="1" stop-color="#5B51D8"/></radialGradient></defs><rect width="24" height="24" rx="6.500" fill="url(#insta)"/><g fill="none" stroke="#fff" stroke-width="1.700"><rect x="4.800" y="4.800" width="14.400" height="14.400" rx="4.300"/><circle cx="12" cy="12" r="3.400"/></g><circle cx="16.200" cy="7.800" r="1.050" fill="#fff"/></svg></a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook da Vilaris"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.670 15.470l.53-3.470h-3.330V9.750c0-.95.470-1.880 1.960-1.880h1.510V4.920s-1.370-.23-2.690-.23c-2.740 0-4.530 1.660-4.530 4.670V12H7.080v3.470h3.050V24h3.750v-8.530z"/></svg></a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube da Vilaris"><svg viewBox="0 0 24 24" aria-hidden="true"><rect y="3.500" width="24" height="17" rx="5" fill="#FF0000"/><path fill="#fff" d="M9.700 8.300v7.400l6.300-3.700z"/></svg></a>
+        <a data-google="perfil" href="https://www.google.com/maps/search/?api=1&query=Rua%20Armando%20de%20Amorim%2C%20197%2C%20Itaja%C3%AD%20-%20SC" target="_blank" rel="noopener" aria-label="Vilaris no Google"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/></svg><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg></a>
+      </div>
+      </div>
+      <div class="rodape-local">
+        <iframe title="Mapa da Vilaris na Rua Armando de Amorim, 197, Itajaí" src="https://www.google.com/maps?q=Rua%20Armando%20de%20Amorim%2C%20197%2C%20Itaja%C3%AD%20-%20SC&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="nota-google" data-google="perfil" href="https://www.google.com/maps/search/?api=1&query=Rua%20Armando%20de%20Amorim%2C%20197%2C%20Itaja%C3%AD%20-%20SC" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg><strong data-nota>5,0</strong><span class="estrelas" aria-hidden="true"></span><span data-nota-total>nota de exemplo</span></a>
+        <p><a href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Armando%20de%20Amorim%2C%20197%2C%20Itaja%C3%AD%20-%20SC" target="_blank" rel="noopener">Traçar rota</a>
+        <a data-google="perfil" href="https://www.google.com/maps/search/?api=1&query=Rua%20Armando%20de%20Amorim%2C%20197%2C%20Itaja%C3%AD%20-%20SC" target="_blank" rel="noopener">Ver no Google</a>
+        <a data-google="avaliar" href="#rodape" target="_blank" rel="noopener" hidden>Avaliar</a></p>
+      </div>
+    </div>
+    <p class="rodape-fim">© <span data-ano>2026</span> Vilaris Imobiliária · <span data-amostra>CRECI a informar</span> · Imóveis, preços e contatos de demonstração</p>
+  </div>
+</footer>
+
+<a class="whats" data-whats href="#rodape" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3.080.82.830-3-.2-.31A8.200 8.200 0 1 1 12 20.200zm4.500-6.140c-.25-.12-1.460-.72-1.680-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.970-.14.16-.29.18-.54.060a6.700 6.700 0 0 1-3.340-2.920c-.25-.43.25-.4.720-1.340.08-.16.04-.3-.02-.42-.06-.12-.55-1.330-.76-1.820-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.3-.22.25-.85.84-.85 2.040s.87 2.370 1 2.530c.12.17 1.720 2.630 4.170 3.690 1.550.67 2.160.73 2.930.61.470-.07 1.460-.6 1.660-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28z"/></svg>
+</a>
+
+<script src="config.js?v=8f7a9cac"></script>
+<script src="janela.js?v=acc1f928"></script>
+<script src="app.js?v=49e07eaf"></script>
+<script src="comum.js?v=56b5e560"></script>
+<script src="simulador.js?v=1aa1644f"></script>
+</body>
+</html>
