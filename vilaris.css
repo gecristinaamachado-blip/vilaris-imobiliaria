@@ -872,11 +872,3 @@ html:has(.janela--inteira[open]) { scrollbar-color: var(--fundo) var(--fundo); }
 @media (max-width: 760px) and (min-height: 621px) { .cartao3d .cartao3d-abre { display: block; } }
 @media (max-width: 760px) and (max-height: 620px) { .cartao3d .cartao3d-abre { display: none; } }
 @media (max-width: 389px) { .cartao3d .botao { padding-inline: 4px; font-size: 12.5px; letter-spacing: -0.01em; } .cartao3d .acoes { gap: 6px; } }
-
-/* ── Gaivota real que pousa na areia, ao lado da logo. A praia é espelhada: areia à esquerda, mar à direita ── */
-.onda video { transform: scaleX(-1); }
-.gaivota { --tamanho: 1.25; --depois: 118; position: absolute; left: 325px; top: 111px; width: 0; height: 0; pointer-events: none; }
-.gaivota canvas { position: absolute; left: -190px; top: -200px; width: 380px; height: 420px; max-width: none; }
-html:not(.js) .gaivota { display: none; }
-@media (max-width: 760px) { .onda video { object-position: 90% 50%; } .gaivota { --tamanho: 1; --depois: 72; left: 212px; top: 96px; } }
-.credito-gaivota { margin: 6px 0 0; font-size: 12px; opacity: 0.75; }

@@ -196,7 +196,7 @@
 
   /* ── Topo, menu do celular, WhatsApp flutuante ────────────────────────── */
   const topo = document.querySelector(".topo");
-  const onda = document.querySelector(".onda"), ondaFilme = onda && onda.querySelector("video"), gaivota = document.querySelector(".gaivota");
+  const onda = document.querySelector(".onda"), ondaFilme = onda && onda.querySelector("video");
   const whats = document.querySelector(".whats");
   const formEl = document.querySelector(".form");
   const areas = document.querySelectorAll("[data-esconde-whats]"), naTela = new Set();
@@ -212,7 +212,6 @@
         // No alto da página o menu fica sobre a onda, que recua junto com ele. Fora da tela, o vídeo descansa.
         topo.classList.toggle("sobre-onda", some < 1);
         onda.style.transform = `translateY(${(-100 * some).toFixed(1)}%)`;
-        if (gaivota) { gaivota.style.transform = `translateY(${(-onda.offsetHeight * some).toFixed(1)}px)`; gaivota.style.opacity = 1 - some; }
         if (some < 1 && ondaFilme.paused) ondaFilme.play().catch(() => {});
         else if (some === 1 && !ondaFilme.paused) ondaFilme.pause();
       }
